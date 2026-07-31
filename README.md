@@ -139,7 +139,7 @@ Telegram Alert   Customer Acknowledgement
 # 📸 Workflow Screenshot
 
 <p align="center">
-<img src="images/workflow.png" width="100%">
+<img src="Screenshot/workflow.png" width="100%">
 </p>
 
 ---
