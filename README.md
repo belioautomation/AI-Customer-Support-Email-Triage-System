@@ -1,653 +1,309 @@
-# 📩 AI Customer Support Email Triage System — n8n Automation
+# 📩 AI Customer Support Email Triage System
 
-![n8n](https://img.shields.io/badge/n8n-Automation-orange)
-![Google Gemini](https://img.shields.io/badge/AI-Google%20Gemini-blue)
-![Gmail](https://img.shields.io/badge/API-Gmail-red)
-![Telegram](https://img.shields.io/badge/API-Telegram-green)
-![JavaScript](https://img.shields.io/badge/Code-JavaScript-yellow)
-![License](https://img.shields.io/badge/license-MIT-green)
+<p align="center">
 
-An AI-powered customer support email automation workflow built using **n8n**, **Google Gemini AI**, **Gmail API**, **Google Sheets**, and **Telegram Bot API**.
+![n8n](https://img.shields.io/badge/n8n-Automation-EA4B71?style=for-the-badge&logo=n8n&logoColor=white)
+![Google Gemini](https://img.shields.io/badge/Google_Gemini-AI-8E75B2?style=for-the-badge)
+![Gmail](https://img.shields.io/badge/Gmail-API-EA4335?style=for-the-badge&logo=gmail&logoColor=white)
+![Google Sheets](https://img.shields.io/badge/Google_Sheets-34A853?style=for-the-badge&logo=googlesheets&logoColor=white)
+![Telegram](https://img.shields.io/badge/Telegram-Bot-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
-This system automatically monitors incoming customer support emails, analyzes messages using AI, classifies customer issues, detects sentiment, assigns priority levels, generates summaries, creates support records, sends urgent notifications, and automatically responds to customers.
+</p>
 
-**Stack:**  
-n8n · Google Gemini AI · Gmail API · Google Sheets · Telegram Bot API · JavaScript · Google Workspace API · AI Automation
-
+An AI-powered **customer support automation workflow** built with **n8n** that automatically monitors Gmail, analyzes customer inquiries using AI, classifies support requests, determines ticket priority, performs sentiment analysis, logs support tickets, and sends notifications for urgent issues.
 
 ---
 
-# 🎯 Project Overview
-
+# 📖 Overview
 
 ## Problem
 
-Customer support teams receive large volumes of emails every day, including:
-
-
-- Technical issues
-- Account problems
-- Billing concerns
-- Product inquiries
-- Customer complaints
-- Urgent support requests
-
-
-Manually processing every email creates several challenges:
-
-
-- Slow response times
-- Difficult ticket prioritization
-- Missed urgent issues
-- Increased support workload
-- Inconsistent customer handling
-
-
----
+Customer support teams receive hundreds of emails every day. Manually reading, categorizing, prioritizing, and responding to every request is time-consuming and often leads to delayed responses, inconsistent handling, and missed urgent issues.
 
 ## Solution
 
-This project creates an AI-powered email triage system that automatically:
-
-
-1. Monitors incoming Gmail messages
-2. Extracts customer information
-3. Analyzes emails using Google Gemini AI
-4. Classifies customer requests
-5. Detects customer sentiment
-6. Assigns ticket priority
-7. Generates AI-powered responses
-8. Stores support ticket records
-9. Sends alerts for urgent issues
-
-
-The workflow acts as an intelligent support assistant that helps teams process customer requests faster and more efficiently.
-
+This workflow automates the customer support triage process using **Google Gemini AI**. Incoming emails are analyzed, categorized, prioritized, summarized, logged into Google Sheets, and routed based on urgency. High-priority tickets immediately notify the support team through Telegram while customers receive acknowledgment emails automatically.
 
 ---
 
 # ✨ Features
 
+## 📥 Email Processing
 
-## Email Processing
+- Monitor incoming Gmail messages
+- Extract customer information
+- Detect support-related emails
+- Prepare structured email data
 
-✅ Gmail inbox monitoring  
-✅ Automatic support email detection  
-✅ Email content extraction  
-✅ Customer information processing  
-✅ Automated ticket creation  
+## 🤖 AI Support Analysis
 
+- AI-powered issue classification
+- Priority prediction
+- Sentiment analysis
+- Ticket summarization
+- Professional reply generation
 
-## AI Support Analysis
+## ⚙️ Business Automation
 
-✅ Google Gemini AI classification  
-✅ Issue category detection  
-✅ Priority prediction  
-✅ Sentiment analysis  
-✅ AI-generated summaries  
-✅ Automated response generation  
+- Priority-based routing
+- High-priority escalation
+- Automatic acknowledgment emails
+- Support ticket logging
+- End-to-end workflow automation
 
+## 📊 Ticket Management
 
-## Support Automation
-
-✅ Priority-based ticket routing  
-✅ Telegram escalation alerts  
-✅ Google Sheets ticket database  
-✅ Customer acknowledgment emails  
-✅ End-to-end support workflow automation  
-
-
----
-
-# 🗺️ System Architecture
-
-
-```mermaid
-flowchart TD
-
-
-A["📩 Customer Email"]
-
---> B["📧 Gmail Trigger"]
-
-
-B --> C["🤖 Google Gemini AI"]
-
-
-C --> D["📝 Parse AI JSON Output"]
-
-
-D --> E["🔀 Merge Email + AI Data"]
-
-
-E --> F{"🚨 Priority Evaluation"}
-
-
-F -->|High Priority| G["📱 Telegram Alert"]
-
-
-F -->|Medium / Low| H["📧 Customer Auto Reply"]
-
-
-G --> H
-
-
-H --> I["📊 Google Sheets Ticket Database"]
-
-````
+- Store tickets in Google Sheets
+- Maintain support history
+- Track ticket status
+- Create searchable support records
 
 ---
 
-# 🏗️ Workflow Implementation
+# 🏗 Workflow Architecture
 
-# Workflow 1: AI Customer Support Email Triage Pipeline
+```text
+                    📩 AI CUSTOMER SUPPORT EMAIL TRIAGE
 
-## Node 1 — Gmail Trigger
+┌─────────────────────────────────────────────────────────────┐
+│                   EMAIL INGESTION                           │
+└─────────────────────────────────────────────────────────────┘
 
-### Purpose
+        Gmail Trigger
+              │
+              ▼
+      Extract Email Data
+              │
+              ▼
+      Prepare Email Content
 
-Monitor incoming customer support emails and start the automation workflow.
+                      │
+                      ▼
 
-Configuration:
+┌─────────────────────────────────────────────────────────────┐
+│                    AI ANALYSIS                              │
+└─────────────────────────────────────────────────────────────┘
 
-```
-Trigger:
+      AI Support Analyzer
+              │
+              ▼
+     Parse Structured Output
+              │
+              ▼
+      Merge Email & AI Data
 
-Gmail Trigger
+                      │
+                      ▼
 
+┌─────────────────────────────────────────────────────────────┐
+│                  BUSINESS LOGIC                             │
+└─────────────────────────────────────────────────────────────┘
 
-Event:
+      Priority Evaluation
+              │
+      ┌───────┴────────┐
+      ▼                ▼
+ High Priority     Normal Priority
+      │                │
+      ▼                ▼
+Telegram Alert   Customer Acknowledgement
 
-New Email Received
-```
+                      │
+                      ▼
 
-Captured Information:
+┌─────────────────────────────────────────────────────────────┐
+│                  DATA MANAGEMENT                            │
+└─────────────────────────────────────────────────────────────┘
 
-| Field     | Description         |
-| --------- | ------------------- |
-| Sender    | Customer email      |
-| Subject   | Email subject       |
-| Body      | Customer message    |
-| Timestamp | Email received date |
+      Log Ticket to Google Sheets
+              │
+              ▼
+      Update Ticket Status
 
-Example:
+                      │
+                      ▼
 
-```json
-{
-"sender":
-"customer@email.com",
+┌─────────────────────────────────────────────────────────────┐
+│                 CUSTOMER RESPONSE                           │
+└─────────────────────────────────────────────────────────────┘
 
-"subject":
-"Unable to login",
-
-"message":
-"I cannot access my account after resetting my password."
-}
+      Generate AI Reply
+              │
+              ▼
+      Send Customer Email
 ```
 
 ---
 
-# Node 2 — Google Gemini AI
+# 📸 Workflow Screenshot
 
-### Purpose
-
-Analyze customer messages and generate structured support information.
-
-AI Evaluation Criteria:
-
-* Issue category
-* Customer sentiment
-* Priority level
-* Ticket summary
-* Suggested response
-
-Example AI Output:
-
-```json
-{
-"category":
-"Technical Support",
-
-"priority":
-"High",
-
-"sentiment":
-"Negative",
-
-"summary":
-"Customer cannot login after password reset.",
-
-"reply":
-"Thank you for contacting support. Our team is reviewing your request."
-}
-```
+<p align="center">
+<img src="images/workflow.png" width="100%">
+</p>
 
 ---
 
-# Node 3 — Code Node
+# 🛠 Tech Stack
 
-### Purpose
+## 🤖 Workflow Automation
 
-Convert Gemini AI output into structured n8n data.
+- n8n
 
-Processing:
+## 🧠 Artificial Intelligence
 
-```
-Gemini AI Response
+- Google Gemini AI
 
-        ↓
+## 🔗 APIs & Integrations
 
-JavaScript JSON Parser
+- Gmail API
+- Google Sheets API
+- Telegram Bot API
 
-        ↓
+## 💻 Programming
 
-Structured Support Data
-```
-
-Example Output:
-
-```json
-{
-"category":
-"Technical Support",
-
-"priority":
-"High",
-
-"sentiment":
-"Negative"
-}
-```
+- JavaScript
 
 ---
 
-# Node 4 — Merge Node
-
-### Purpose
-
-Combine Gmail information with AI-generated analysis.
-
-Data Combination:
-
-```
-Customer Email Data
-
-+
-
-AI Evaluation
-
-=
-
-Complete Support Ticket
-```
-
-Final Ticket Contains:
-
-* Customer information
-* Email details
-* AI classification
-* Priority
-* Sentiment
-* Summary
-
----
-
-# Node 5 — IF Node
-
-### Purpose
-
-Route tickets based on priority level.
-
-Logic:
-
-```
-Priority = High
-
-        ↓
-
-Urgent Escalation
-
-
-Priority = Medium / Low
-
-        ↓
-
-Normal Processing
-```
-
-## High Priority
-
-Actions:
-
-* Notify support team
-* Generate response
-* Save ticket
-
-## Medium / Low Priority
-
-Actions:
-
-* Generate acknowledgment
-* Save ticket
-
----
-
-# Node 6 — Telegram Notification
-
-### Purpose
-
-Alert support teams about urgent customer issues.
-
-Example:
-
-```
-🚨 High Priority Support Ticket
-
-
-Category:
-
-Technical Support
-
-
-Priority:
-
-High
-
-
-Sentiment:
-
-Negative
-
-
-Issue:
-
-Customer cannot login after password reset.
-```
-
----
-
-# Node 7 — Gmail Auto Reply
-
-### Purpose
-
-Automatically acknowledge customer requests.
-
-Example:
-
-```
-Hello,
-
-
-Thank you for contacting our support team.
-
-
-Your request has been received and is currently being reviewed.
-
-
-Our team will respond as soon as possible.
-
-
-Thank you.
-```
-
----
-
-# Node 8 — Google Sheets
-
-### Purpose
-
-Store support tickets for tracking and reporting.
-
-Database Structure:
-
-| Field     | Description          |
-| --------- | -------------------- |
-| Timestamp | Ticket creation date |
-| Sender    | Customer email       |
-| Subject   | Email title          |
-| Category  | Issue classification |
-| Priority  | Urgency level        |
-| Sentiment | Customer emotion     |
-| Summary   | AI-generated summary |
-| Status    | Ticket state         |
-
----
-
-# 📊 Support Ticket Database Example
-
-| Customer                                        | Category  | Priority | Sentiment | Status  |
-| ----------------------------------------------- | --------- | -------- | --------- | ------- |
-| [customer@email.com](mailto:customer@email.com) | Technical | High     | Negative  | Open    |
-| [client@email.com](mailto:client@email.com)     | Billing   | Medium   | Neutral   | Pending |
-
----
-
-# 🔐 Credentials Required
-
-| Service           | Purpose                      |
-| ----------------- | ---------------------------- |
-| Gmail OAuth2      | Email monitoring and replies |
-| Google Gemini API | AI analysis                  |
-| Google OAuth2     | Sheets storage               |
-| Telegram API      | Team notifications           |
-| n8n Instance      | Workflow execution           |
-
----
-
-# ⚙️ Setup Guide
-
-## 1. Configure Gmail
-
-Create Gmail OAuth credentials.
-
-Required permissions:
-
-```
-Read Emails
-
-Send Emails
-```
-
-Connect credentials inside n8n.
-
----
-
-## 2. Configure Google Gemini AI
-
-Add Gemini API credentials:
-
-```
-GOOGLE_GEMINI_API_KEY
-```
-
-Test AI classification response.
-
----
-
-## 3. Create Ticket Database
-
-Create Google Sheet:
-
-```
-Customer Support Tickets
-```
-
-Columns:
-
-```
-Timestamp
-
-Sender
-
-Subject
-
-Category
-
-Priority
-
-Sentiment
-
-Summary
-
-Status
-```
-
----
-
-## 4. Configure Telegram Bot
-
-Steps:
-
-1. Create bot using BotFather
-2. Copy API token
-3. Add Telegram credentials in n8n
-4. Configure notification chat ID
-
----
-
-## 5. Import Workflow
-
-Import:
-
-```
-workflow.json
-```
-
-Configure:
-
-* Gmail credential
-* Gemini API
-* Google Sheets
-* Telegram Bot
-
-Activate workflow.
-
----
-
-# 🧪 Testing Checklist
-
-| Test Case               | Expected Result         |
-| ----------------------- | ----------------------- |
-| Receive customer email  | Workflow starts         |
-| Gemini analyzes message | AI data generated       |
-| Sentiment detected      | Classification created  |
-| High priority found     | Telegram alert sent     |
-| Auto reply generated    | Customer receives email |
-| Google Sheets updated   | Ticket logged           |
-
----
-
-# 📁 Repository Structure
+# 📂 Repository Structure
 
 ```text
 AI-Customer-Support-Email-Triage-System/
 
 │
 ├── README.md
+├── LICENSE
 │
-├── workflow.json
+├── workflow/
+│   └── workflow.json
 │
-├── screenshots/
-│   │
-│   ├── workflow.png
-│   ├── gmail-trigger.png
-│   ├── gemini-analysis.png
-│   ├── code-node.png
-│   ├── merge-node.png
-│   ├── if-node-routing.png
-│   ├── google-sheets-ticket-log.png
-│   ├── telegram-alert.png
-│   └── gmail-auto-reply.png
-│
-└── LICENSE
+└── images/
+    └── workflow.png
 ```
 
 ---
 
-# 📸 Screenshots
+# ⚙️ Setup Guide
 
-Recommended screenshots:
+## 1. Clone Repository
 
-* Complete n8n workflow
-* Gmail Trigger configuration
-* Gemini AI analysis output
-* JSON parsing result
-* Merge Node execution
-* Priority routing logic
-* Google Sheets ticket database
-* Telegram escalation message
-* Gmail customer response
+```bash
+git clone https://github.com/belioautomation/AI-Customer-Support-Email-Triage-System.git
+```
 
 ---
 
-# 🚀 Future Improvements
+## 2. Import Workflow
 
-| Feature                | Implementation                |
-| ---------------------- | ----------------------------- |
-| Ticket ID System       | Unique support tracking       |
-| SLA Monitoring         | Response deadline tracking    |
-| Duplicate Detection    | Similar ticket matching       |
-| Agent Assignment       | Automatic team routing        |
-| CRM Integration        | Salesforce/Zendesk connection |
-| Attachment Analysis    | AI document processing        |
-| Multi-language Support | Language detection            |
-| Slack Integration      | Team communication            |
-| Analytics Dashboard    | Support performance metrics   |
-| AI Reply Suggestions   | Agent assistance              |
+Import the workflow into your n8n instance.
+
+```text
+workflow/workflow.json
+```
 
 ---
 
-# 🎓 Skills Applied
+## 3. Configure Credentials
 
-## Automation
+Configure the following credentials inside n8n.
 
-* n8n Workflow Automation
-* Business process automation
-* Event-driven systems
-* Support workflow design
-
-## Artificial Intelligence
-
-* Google Gemini AI
-* Email classification
-* Sentiment analysis
-* Prompt Engineering
-* AI response generation
-
-## Programming
-
-* JavaScript
-* JSON processing
-* Data transformation
-* Workflow logic
-
-## APIs
-
-* Gmail API
-* Google Sheets API
-* Telegram Bot API
+- Gmail OAuth2
+- Google Gemini API
+- Google Sheets OAuth2
+- Telegram Bot API
 
 ---
 
-# 📚 Learning Objectives
+## 4. Create Google Sheets Database
 
-This project demonstrates:
+Create a spreadsheet for support tickets with the following columns.
 
-* Building AI-powered support systems
-* Automating email-based workflows
-* Integrating LLMs into business processes
-* Creating intelligent ticket routing systems
-* Designing scalable customer support automation
+| Column |
+|---------|
+| Timestamp |
+| Sender |
+| Subject |
+| Category |
+| Priority |
+| Sentiment |
+| Summary |
+| Status |
 
 ---
 
-# 🙌 Acknowledgements
+## 5. Configure Workflow
 
-* n8n
-* Google Gemini AI
-* Gmail API
-* Google Sheets API
-* Telegram Bot API
+Update the following settings.
+
+- Gmail Labels (optional)
+- Telegram Chat ID
+- Google Sheet ID
+- AI prompts (optional)
+
+---
+
+## 6. Activate Workflow
+
+Enable the workflow and monitor the first execution.
+
+---
+
+# 📊 Workflow Output
+
+```text
+Incoming Customer Email
+          │
+          ▼
+AI Classification
+          │
+          ▼
+Priority Detection
+          │
+          ▼
+Sentiment Analysis
+          │
+          ▼
+Support Ticket
+          │
+          ▼
+Google Sheets Log
+          │
+          ▼
+Telegram Alert (High Priority)
+          │
+          ▼
+Customer Acknowledgement Email
+```
+
+---
+
+# 💡 Skills Demonstrated
+
+- AI Workflow Automation
+- Prompt Engineering
+- Gmail Automation
+- Customer Support Automation
+- Ticket Routing Logic
+- Sentiment Analysis
+- Google Workspace Automation
+- JavaScript Data Transformation
+- API Integration
+- Business Process Automation
+
+---
+
+# 🔮 Future Improvements
+
+- Automatic Ticket ID Generation
+- SLA Monitoring
+- Duplicate Ticket Detection
+- AI Reply Suggestions for Agents
+- CRM Integration (Zendesk / Salesforce)
+- Slack Notifications
+- Attachment Analysis
+- Multi-language Support
+- Analytics Dashboard
 
 ---
 
@@ -655,20 +311,16 @@ This project demonstrates:
 
 **Belio C. Sinangote**
 
-BS Information Technology Student
-Cebu Technological University (CTU)
+BS Information Technology Student  
+Cebu Technological University
 
-GitHub:
-
-[https://github.com/belioautomation](https://github.com/belioautomation)
-
-This project is part of my **30-Day n8n Automation Portfolio**, showcasing AI-powered workflow automation using **n8n, Google Gemini AI, APIs, and real-world customer support automation systems**.
+- GitHub: https://github.com/belioautomation
+- LinkedIn: https://linkedin.com/in/belio-sinangote-180375402
 
 ---
 
 # 📄 License
 
-MIT License
+This project is licensed under the **MIT License**.
 
-```
-```
+---
