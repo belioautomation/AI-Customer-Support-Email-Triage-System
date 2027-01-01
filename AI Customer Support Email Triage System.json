@@ -255,7 +255,7 @@
     {
       "parameters": {
         "operation": "reply",
-        "messageId": "={{$json.id}}",
+        "messageId": "={{ $('If').item.json.id }}",
         "message": "=<p>Hello,</p>\n\n<p>{{$json.reply}}</p>\n\n<hr>\n\n<p><strong>Priority:</strong> High</p>\n\n<p>Your request has been marked as urgent and has been forwarded to our support team.</p>\n\n<p>Thank you,<br>Customer Support Team</p>",
         "options": {}
       },
@@ -278,7 +278,7 @@
     {
       "parameters": {
         "operation": "reply",
-        "messageId": "={{$json.id}}",
+        "messageId": "={{ $('If').item.json.id }}",
         "message": "=<p>Hello,</p>\n\n<p>{{$json.reply}}</p>\n\n<hr>\n\n<p>Your email has been received and logged successfully.</p>\n\n<p>Our support team will review it shortly.</p>\n\n<p>Thank you,<br>Customer Support Team</p>",
         "options": {}
       },
@@ -424,7 +424,7 @@
     },
     {
       "parameters": {
-        "chatId": "5518864435",
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
         "text": "=🚨 HIGH PRIORITY SUPPORT EMAIL  \n📧 From: {{$json.From}}  \n📝 Subject: {{$json.Subject}}  \n📂 Category: {{$json.category}}  \n⚠️ Priority: {{$json.priority}}  \n💬 Sentiment: {{$json.sentiment}}  \n📄 Summary: {{$json.summary}}",
         "additionalFields": {}
       },
